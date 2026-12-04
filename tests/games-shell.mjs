@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {makeFrame,normalizeTouchStick} from '../public/game-input.mjs';
+import {hasDiscovery,unlockDiscovery,games,outpost} from '../public/first-contact.mjs';
+import {address,reserved,seed,sitePath} from '../public/model.mjs';
+for(const id of games){
+ assert.deepEqual(address('09X.'+id+'.CEO'),{site:id,page:'home',edition:'CEO'});
+ assert.equal(sitePath(id,'home','CEO'),'?site='+id+'&tier=CEO');
+ assert(seed.some(s=>s.id===id)); assert(reserved.has(id));
+}
+assert(reserved.has(outpost.id));
+assert(reserved.has('firstcontact'));
+assert(!seed.some(s=>s.id==='firstcontact'));
+assert.deepEqual(normalizeTouchStick(0,0,30),{x:0,y:0});
+assert.deepEqual(normalizeTouchStick(2,2,30),{x:0,y:0});
+assert.deepEqual(normalizeTouchStick(0,-65,30),{x:0,y:-1});
+assert.deepEqual(normalizeTouchStick(0,65,30),{x:0,y:1});
+const diagonal=normalizeTouchStick(36,48,30);
+assert.ok(Math.abs(diagonal.x-.6)<1e-9&&Math.abs(diagonal.y-.8)<1e-9);
+const rover=makeFrame({touch:new Set(['gas']),touchStick:diagonal});
+assert.equal(rover.gas,1);assert.equal(rover.x,diagonal.x);assert.equal(rover.touchDrive,diagonal);
+assert.equal(hasDiscovery(),false);assert.equal(unlockDiscovery(),true);assert.equal(unlockDiscovery(),false);
+const keyboard=makeFrame({keys:new Set(['KeyA','KeyW','Space','Escape'])});
+assert.equal(keyboard.x,-1);assert.equal(keyboard.y,-1);assert.equal(keyboard.gas,1);
+assert(keyboard.pressed('primary'));assert(keyboard.pressed('pause'));
+const tilt=makeFrame({touch:new Set(['up'])});
+assert.equal(tilt.gas,0);assert.equal(tilt.y,-1);
+const touch=makeFrame({touch:new Set(['gas','right','primary'])});
+assert.equal(touch.gas,1);assert.equal(touch.x,1);assert(touch.pressed('primary'));
+const pad={buttons:Array.from({length:17},()=>({pressed:false,value:0})),axes:[.7,-.12,.5,0]};
+pad.buttons[9].pressed=true;pad.buttons[7].value=.32;pad.buttons[7].pressed=true;pad.buttons[6].value=.21;pad.buttons[6].pressed=true;
+const c=makeFrame({pad});assert(c.pressed('pause'));assert(c.x>.6&&c.x<.65);assert.equal(c.y,0);assert.equal(c.gas,.32);assert.equal(c.brake,.21);assert(c.lookX>0);
+assert(!makeFrame({pad,previous:c.active}).pressed('pause'));
+pad.buttons[9].pressed=false;pad.buttons[0].pressed=true;
+const again=makeFrame({pad,previous:c.active});assert(again.pressed('primary'));assert(again.pressed('select'));assert(!again.pressed('pause'));
+console.log('CYBERNET game addresses, reveal state, touch, keyboard and controller mappings pass.');

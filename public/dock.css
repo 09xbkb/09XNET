@@ -1,0 +1,45 @@
+/* Personal Dock: small launch strip beneath Search, not a second dashboard. */
+.personal-dock[hidden],.dock-picker[hidden],.dock-site-button[hidden]{display:none!important}
+.personal-dock{width:min(100%,700px);margin:1.4rem auto 0;text-align:left;width:min(100%,48rem);margin:1.4rem auto 0;text-align:left;border-top:1px solid #322640;padding-top:.85rem;--dock-ink:#f5edfd;--dock-muted:#b8a6ca;--dock-edge:#463659;--dock-panel:#151021ee;color:var(--dock-ink)}
+.dock-heading,.dock-title,.dock-actions,.dock-controls{display:flex;align-items:center;gap:.6rem}
+.dock-heading{justify-content:space-between;flex-wrap:wrap}
+.dock-title{align-items:baseline;flex-wrap:wrap;column-gap:.55rem;row-gap:.12rem}
+.dock-title h2{margin:0;font-size:1rem;font-weight:650;line-height:1.25}
+.dock-title small,.dock-empty{color:var(--dock-muted);font-size:.86rem;letter-spacing:normal}
+.dock-pins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;list-style:none;padding:0;margin:.55rem 0}
+.dock-pins:empty{display:none}
+.dock-pin{min-width:0;border:1px solid var(--dock-edge);border-radius:.45rem;background:var(--dock-panel);margin:0;overflow:hidden}
+.dock-shortcut{display:flex;align-items:center;gap:.48rem;text-decoration:none;padding:.52rem .55rem;min-height:3.05rem;color:var(--dock-ink)}
+.dock-shortcut:hover{background:#281b3d;color:white}
+.dock-shortcut:focus-visible{outline-offset:-3px}
+.dock-glyph{display:grid;place-items:center;flex:none;width:1.5rem;height:1.5rem;color:#c7a2fa}
+.dock-glyph svg{display:block;width:1.24rem;height:1.24rem;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+.dock-news .dock-glyph,.dock-news strong{color:#acffda}
+.dock-label{display:block;min-width:0}
+.dock-label strong,.dock-label small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dock-label strong{font-size:.89rem;font-weight:630;line-height:1.25}
+.dock-label small,.dock-match small{color:var(--dock-muted);font-size:.77rem;line-height:1.35}
+.dock-actions{justify-content:space-between;flex-wrap:wrap;margin:.45rem 0 0}
+.dock-button{display:inline-flex;align-items:center;justify-content:center;min-height:2.45rem;padding:.3rem .56rem;border:1px solid var(--dock-edge);border-radius:.35rem;background:#160f22;color:var(--dock-ink);font-size:.88rem;line-height:1.15}
+.dock-button:hover:not(:disabled),.dock-match:hover{background:#302143;color:#fff}
+.dock-button:disabled{opacity:.45;cursor:not-allowed}
+.dock-done{background:#c59cf5;border-color:#dabcff;color:#1c102b;font-weight:650}
+.dock-done:hover:not(:disabled){background:#dec2ff;color:#160e22}
+.dock-pin-controls{border-top:1px solid var(--dock-edge);display:flex;align-items:center;justify-content:space-between;padding:.21rem;gap:.16rem}
+.dock-pin-controls .dock-button{border-color:transparent;padding:.15rem .35rem;min-width:2.25rem;min-height:2.22rem;font-size:1rem}
+.dock-pin-controls .dock-remove{color:#ffc0cf}
+.dock-grab{padding:.3rem;cursor:grab;color:#c4a6e6;font-size:1.2rem}
+.dock-drop{box-shadow:0 0 0 2px #c59cf5 inset}
+.dock-picker{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem;margin:.48rem 0;background:#110c1aed;padding:.6rem;border:1px solid var(--dock-edge);border-radius:.45rem}
+.dock-picker input{min-width:0;width:100%;margin:0}
+.dock-matches{grid-column:1/-1;list-style:none;max-height:15rem;overflow:auto;padding:0;margin:0}
+.dock-matches li{margin:0}
+.dock-match{display:flex;flex-wrap:wrap;gap:.18rem .5rem;align-items:baseline;justify-content:space-between;min-height:2.55rem;width:100%;text-align:left;background:none;border:0;border-radius:.28rem;padding:.35rem .42rem;color:var(--dock-ink);overflow-wrap:anywhere}
+.dock-match strong{font-size:.88rem;font-weight:600}
+.dock-status{grid-column:1/-1;color:#ddc5ff;font-size:.88rem;min-height:1.25rem;margin:.3rem 0 0}
+.dock-status:empty{display:none}
+.personal-dock:not([hidden]):has(.dock-pin) ~ .starter{display:none}
+@media (max-width:630px){.dock-pins{grid-template-columns:repeat(2,minmax(0,1fr))}.dock-grab{display:none}.dock-pin-controls .dock-button{min-height:2.75rem;flex:1}}
+@media (max-width:355px){.dock-pins{grid-template-columns:minmax(0,1fr)}.dock-picker{grid-template-columns:minmax(0,1fr)}}
+
+.dock-site-button{margin:.75rem .55rem 0 0}

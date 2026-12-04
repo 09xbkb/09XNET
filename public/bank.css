@@ -1,0 +1,28 @@
+.bank-shell{color:#eee9f8;max-width:1100px;margin:1rem auto;padding:0 1rem 3rem}
+.bank-shell .bank-hero{position:static;display:block;padding:clamp(1rem,4vw,2.4rem) 0;border:0;background:transparent}
+.bank-hero h1{margin:.2rem 0;font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.04;letter-spacing:-.065em}
+.bank-hero p{max-width:46ch;color:#bfb1ce;margin:.65rem 0 1rem}
+.bank-address{color:#cdb3fc;font:700 .85rem/1.4 ui-monospace,monospace;letter-spacing:.17em}
+.bank-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1rem}
+.bank-stack{display:grid;gap:.85rem;align-content:start}
+.bank-box{border:1px solid #433257;border-radius:.9rem;background:#171122;padding:clamp(.95rem,3vw,1.35rem);min-width:0}
+.bank-box h2,.bank-dialog h2,.bank-box p,.bank-dialog p{margin:0}
+.bank-box h2,.bank-dialog h2{font-size:1.15rem}
+.bank-field{display:grid;gap:.35rem;font-size:.92rem}
+.bank-field input{width:100%}
+.bank-actions{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;justify-content:space-between}
+.bank-card-number{font:700 clamp(1.2rem,4vw,2rem)/1.3 ui-monospace,monospace;letter-spacing:.07em;overflow-wrap:anywhere;color:#e6d2ff}
+.bank-id{background:radial-gradient(ellipse at 90% 5%,#332250,#1b132b 58%,#181225)}
+.bank-balance{border-top:1px solid #4a3763;padding-top:.75rem;display:grid;gap:.1rem}
+.bank-balance span,.bank-statement time{font-size:.85rem;color:#c3b0d7}
+.bank-balance strong{font-size:1.35rem}
+.bank-statement{margin:0;padding:0;display:grid;gap:.55rem;list-style:none}
+.bank-statement li{padding:.6rem 0;border-top:1px solid #3d2e50;display:flex;justify-content:space-between;gap:.5rem}
+.bank-statement time{display:block}
+.bank-in{color:#a9efcd}.bank-out{color:#e1c4fd}
+.bank-gate{max-width:34rem}.bank-notice,.bank-status{color:#e1c8fa;font-size:.92rem}.bank-status:empty{display:none}
+.bank-dialog{width:min(90vw,29rem);border:1px solid #6f5593;border-radius:.8rem;background:#171122;color:#eee9f8;padding:1.25rem}
+.bank-dialog::backdrop{background:#070411c9}
+.bank-box input[readonly]{width:100%;min-width:0}
+.bank-box .primary,.bank-box .subtle{justify-self:start}
+@media(max-width:700px){.bank-grid{grid-template-columns:1fr}}

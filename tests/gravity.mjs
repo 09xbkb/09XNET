@@ -1,0 +1,65 @@
+import {advance,spawn,PRESETS,floorAt,ramps} from '../public/gravity-physics.mjs';
+import {spec} from '../public/gravity-game.mjs';
+import {GRAVITY_CHALLENGES,getGravityRecords,scoreGravity,gravityProgress} from '../public/gravity-records.mjs';
+import assert from 'node:assert/strict';
+
+const run=(mode,gravity,controller=(state)=>({throttle:1}))=>{
+ const observed=[],s=spawn(mode);let peak=s.y;
+ for(let i=0;i<960;i++){
+  const tick=advance(s,1/120,controller(s),gravity);peak=Math.max(peak,s.y);observed.push(...tick);
+  if(tick.some(t=>t.type==='land'||t.type==='escaped'))break;
+ }
+ return {s,observed,peak,landing:observed.find(o=>o.type==='land')};
+};
+const classic=run('ring','low');
+assert.equal(classic.observed.find(o=>o.type==='ring')?.i,0);
+assert.ok(classic.landing?.clean);
+for(const [id,mode] of Object.entries(GRAVITY_CHALLENGES).filter(([id])=>id!=='ring')){const actual=run(id,mode.gravity).landing;assert.ok(actual?.clean);assert.ok(actual.distance>=mode.target,id+' should be guaranteed reachable without boost');}
+const standard=run('free','standard'),heavy=run('free','heavy');
+assert.ok(classic.landing.distance>standard.landing.distance);
+assert.ok(standard.landing.distance>heavy.landing.distance);
+assert.ok(classic.peak>standard.peak&&standard.peak>heavy.peak);
+const flip=run('landing','low',s=>({throttle:1,tilt:s.air&&s.twist<2*Math.PI-.4?1:0}));
+assert.ok(flip.landing?.clean);
+assert.equal(flip.landing.flips,1);
+const crash=run('landing','low',s=>({throttle:1,tilt:s.air&&s.twist<Math.PI-.45?1:0}));
+assert.equal(crash.landing?.clean,false);
+assert.equal(crash.s.pitch,0);
+const start=spawn('free');
+for(let i=0;i<135;i++)advance(start,1/120,{throttle:1,steer:1},'standard');
+assert.ok(start.x>0&&start.s>0);
+assert.equal(spawn('free').x,0);
+assert.equal(spawn('free').cleared.size,0);
+assert.ok(floorAt(0,52).ramp===ramps[0]);
+assert.equal(Object.keys(PRESETS).length,3);
+assert.equal(spec.modes.length,4);
+assert.equal(spec.touchStick,true);
+assert.deepEqual(spec.touch.map(t=>t.label),['Brake','Accelerate']);
+const touchCar=spawn('free');
+for(let i=0;i<180;i++)advance(touchCar,1/120,{reverse:0,brake:1});
+assert.equal(touchCar.speed,0);
+for(let i=0;i<120;i++)advance(touchCar,1/120,{reverse:1});
+assert(touchCar.speed<0&&touchCar.s<0);
+for(let i=0;i<120;i++)advance(touchCar,1/120,{reverse:1,brake:1});
+assert.equal(Math.abs(touchCar.speed),0);
+for(let i=0;i<120;i++)advance(touchCar,1/120,{reverse:0,throttle:1,steer:-.6});
+assert(touchCar.speed>0&&touchCar.x<0);
+for(let i=0;i<120;i++)advance(touchCar,1/120,{reverse:0,brake:1});
+assert.equal(touchCar.speed,0);
+let saved='';
+const storage={getItem(){return saved;},setItem(k,v){saved=v;}};
+const records={};
+assert.ok(scoreGravity(records,'ring',3.81,0,storage));
+assert.ok(!scoreGravity(records,'ring',4.12,0,storage));
+assert.ok(scoreGravity(records,'ring',3.69,0,storage));
+assert.ok(scoreGravity(records,'landing',82,0,storage));
+assert.ok(scoreGravity(records,'landing',76,1,storage));
+assert.ok(!scoreGravity(records,'landing',91,0,storage));
+assert.ok(!scoreGravity(records,'gamehack',90,0,storage));
+assert.ok(scoreGravity(records,'long',129,0,storage));
+assert.deepEqual(getGravityRecords(storage),records);
+assert.equal(gravityProgress('landing',records),'Personal best: 76.0 m · 1 flip');
+assert.equal(gravityProgress('ring',records),'Personal best: 3.69 s');
+saved='{"ring":{"value":-1,"flips":0}}';assert.deepEqual(getGravityRecords(storage),{});
+assert.deepEqual(getGravityRecords({getItem(){throw Error();}}),{});
+console.log('Gravity Lab: rings reachable, all challenge variants beatable, gravity differences, clean flip, rough landing, steering and reset passed.');

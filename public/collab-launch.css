@@ -1,0 +1,35 @@
+.network-launchers{display:flex;align-items:center;gap:.35rem;grid-column:1;grid-row:1;justify-self:start}
+.network-header .network-launch{padding:0;min-width:40px;min-height:40px;display:grid;place-items:center;color:#d4aeff;background:#151022;line-height:1}
+.network-launch svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+#hyper-launch svg circle{fill:#d4aeff;stroke:none}
+.network-launch:focus-visible{outline:2px solid #dbc2ff;outline-offset:2px}
+body[data-screen=home] .network-header{left:0}
+body[data-screen=home] .network-header .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem}
+body[data-screen=home] .network-header .top-actions{grid-column:2;grid-row:1;justify-self:end}
+.collab-live-slot:empty{display:none}
+@media(max-width:600px){
+ body[data-screen]:not([data-screen=home]) .network-header .top{grid-template-columns:minmax(max-content,1fr) minmax(0,auto) minmax(max-content,1fr);column-gap:.38rem}
+ body[data-screen]:not([data-screen=home]) .network-header .brand{grid-column:2;justify-self:center}
+ body[data-screen]:not([data-screen=home]) .network-header .brand img{width:clamp(76px,26vw,138px);max-width:100%}
+ body[data-screen]:not([data-screen=home]) .network-header .top-actions{grid-column:3}
+ body[data-screen]:not([data-screen=home]) .network-header #install:not([hidden]){display:none}
+ .network-header .network-launch{min-width:38px;min-height:40px}
+ .network-launchers{gap:.24rem}
+}
+@media(max-width:350px){.network-header .network-launch{min-width:34px}.network-header .top-actions{gap:.22rem}.network-header .top #account-link{padding-inline:.4rem}}
+
+body[data-screen=hyper] .network-header #hyper-launch{background:#322049;border-color:#a480d0;color:#f2ddff}
+body[data-screen=hyper] #main{min-height:70dvh}
+body[data-screen=hyper] #main:focus{outline:none}
+
+.dm-dialog{--dm-border:#493b5d}
+.dm-dialog .dm-head{background:#16101f;padding-block:.74rem}
+.dm-dialog .dm-title{letter-spacing:.015em;font-size:1.1rem}
+.dm-dialog .dm-thread{background:#171222;min-height:2.9rem}
+.dm-dialog .dm-card,.collab-live-slot .dm-card{border-color:#534168;background:linear-gradient(160deg,#181125,#0e0b15)}
+.dm-dialog .dm-button.primary,.collab-live-slot .dm-button.primary{background:#a2efd4;color:#0d2b24;border-color:#9be4cc}
+.dm-dialog .dm-actions{column-gap:.55rem;row-gap:.4rem}
+.dm-dialog .dm-log-list{gap:.65rem}
+.collab-live-slot{display:grid;gap:.65rem;margin-block:1rem 2rem}
+.collab-live-slot:empty{display:none}
+@media(max-width:540px){.dm-dialog .dm-head{padding-block:.52rem}.dm-dialog .dm-contents{padding:.8rem}}

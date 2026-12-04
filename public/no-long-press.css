@@ -1,0 +1,7 @@
+/* Native touch previews and long-press selection are disabled throughout CYBERNET. */
+:root, :root * {
+ -webkit-touch-callout: none !important;
+ -webkit-user-select: none !important;
+ user-select: none !important;
+}
+img, a { -webkit-user-drag: none; }

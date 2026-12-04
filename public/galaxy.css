@@ -1,0 +1,34 @@
+body[data-screen=map] #main{display:flex;min-height:0}
+.galaxy-page{width:100%;position:relative;display:flex;min-width:0;min-height:clamp(350px,calc(100svh - 155px),850px)}
+.galaxy-field{width:100%;min-height:inherit;position:relative;overflow:hidden;touch-action:none;user-select:none;cursor:grab;outline-offset:-4px}
+.galaxy-field:active{cursor:grabbing}
+.galaxy-orbits{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+.galaxy-orbit{fill:none;stroke-width:.9;stroke-opacity:.3;stroke-dasharray:3 6}
+.galaxy-connections line{stroke-width:1.1;stroke-opacity:.73;stroke-linecap:round}
+.galaxy-hub{position:absolute;left:0;top:0;z-index:1;display:grid;justify-items:center;pointer-events:none}
+.galaxy-core{display:grid;place-items:center;width:clamp(45px,10vw,62px);aspect-ratio:1;border-radius:50%;border:1px solid #cca6ffb0;
+ background:radial-gradient(circle at 33% 26%,#e8d0ff 4%,#a66ae6 27%,#572588 58%,#180b2c 84%);
+ box-shadow:0 0 21px #9b62ed82,0 0 55px #8050cf48,inset 0 0 12px #d9aeff6b}
+.galaxy-core span{font:750 clamp(.67rem,1.5vw,.85rem) ui-monospace,monospace;color:#fff2ff;text-shadow:0 1px 5px #13041b}
+.galaxy-center-title{position:absolute;top:calc(100% + .58rem);color:#d8b8f7;font:650 .66rem ui-monospace,monospace;letter-spacing:.16em;white-space:nowrap;text-shadow:0 1px 5px #08050d}
+.galaxy-node{position:absolute;z-index:2;left:0;top:0;display:grid;place-items:center;width:42px;height:42px;touch-action:none;border-radius:50%}
+.galaxy-planet{width:var(--planet-size);aspect-ratio:1;border-radius:50%;border:1px solid color-mix(in srgb,var(--planet),white 35%);
+ background:radial-gradient(circle at 33% 27%,#fffc 2%,var(--planet) 26%,color-mix(in srgb,var(--planet),#1e0e36 45%) 58%,#120b20 90%);
+ box-shadow:0 0 13px color-mix(in srgb,var(--planet),transparent 42%);pointer-events:none}
+.galaxy-name{position:absolute;left:calc(50% + var(--label-shift,0px));top:calc(50% + 16px);transform:translateX(-50%);max-width:108px;
+ font-size:clamp(.62rem,2.05vw,.78rem);line-height:1.18;font-weight:560;color:#f3e8ff;text-align:center;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 3px #000,0 1px 6px #000;pointer-events:none}
+.galaxy-name-hidden{visibility:hidden}
+.galaxy-node.galaxy-lit,.galaxy-node:focus-visible{z-index:3}
+.galaxy-node.galaxy-lit .galaxy-name,.galaxy-node:focus-visible .galaxy-name{color:#fff;visibility:visible}
+.galaxy-node.galaxy-lit .galaxy-planet{outline:1px solid var(--planet);outline-offset:3px;box-shadow:0 0 20px var(--planet)}
+.galaxy-tools{position:absolute;z-index:4;left:50%;bottom:1rem;transform:translateX(-50%);display:flex;align-items:center;gap:.25rem;
+ border:1px solid #7b609763;background:#140f20e8;border-radius:999px;padding:.26rem .34rem;box-shadow:0 3px 21px #05030b99}
+.galaxy-control{background:transparent;border:0;border-radius:50%;min-width:40px;height:40px;padding:0;font-size:1.13rem;color:#f1e5ff;display:grid;place-items:center}
+.galaxy-control:hover{background:#2d2040}.galaxy-control[disabled]{opacity:.4}.galaxy-control:focus-visible{outline-offset:-2px}
+.galaxy-level{color:#c9b5e1;min-width:3.05rem;text-align:center;font:550 .73rem ui-monospace,monospace}
+.galaxy-notice{position:absolute;top:.4rem;inset-inline:1rem;text-align:center;color:#c9b5e1;font-size:.72rem;pointer-events:none}
+@media(max-width:430px){.galaxy-tools{bottom:.7rem}.galaxy-control{min-width:39px;height:39px}}
+@media(display-mode:standalone){body{touch-action:pan-x pan-y}.galaxy-field,.galaxy-node{touch-action:none}}
+html.installed-pwa body{touch-action:pan-x pan-y}
+html.installed-pwa .galaxy-field,html.installed-pwa .galaxy-node{touch-action:none}

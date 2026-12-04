@@ -1,0 +1,44 @@
+/* Search is the visual reference. Keep its hero, and reuse its horizon and
+   understated tab treatment around the other pages' existing content. */
+body{isolation:isolate}
+body[data-screen]:not([data-screen=home])::before{
+ content:"";position:fixed;inset:0;background:#08060e url('./purple-sky.webp') center bottom/cover no-repeat;
+ pointer-events:none;z-index:-1;
+}
+.network-header{background:transparent;border:0}
+body:not([data-screen=home]) .network-header .top{
+ display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;
+ column-gap:.6rem;row-gap:.2rem;min-height:0;padding:.82rem 0 .18rem;
+}
+body:not([data-screen=home]) .network-header .brand{
+ grid-row:1;grid-column:2;justify-self:center;display:flex;min-height:38px;align-items:center
+}
+body:not([data-screen=home]) .network-header .brand img{width:clamp(110px,19vw,175px)}
+body:not([data-screen=home]) .network-header .top-actions{
+ grid-row:1;grid-column:3;align-self:center;justify-self:end
+}
+body:not([data-screen=home]) .network-header .ref-tabs{
+ grid-row:2;grid-column:1/-1;justify-self:center;align-items:center;justify-content:center;
+ justify-content:safe center;max-width:100%;margin:0;padding:0;gap:clamp(.15rem,3vw,1.2rem)
+}
+.network-header .ref-tabs a{
+ white-space:nowrap;border-radius:0;color:var(--text);background:none;
+ font-weight:500;font-size:clamp(.9rem,2.1vw,1.15rem);padding:.52rem .65rem .58rem;
+ border-bottom:2px solid transparent
+}
+.network-header .ref-tabs a:hover{background:none;color:#d9c5ff}
+.network-header .ref-tabs a[aria-current=page]{background:none;color:#c298ff;border-bottom-color:#bb8ef7}
+.network-header .top-actions .subtle{background:#120f1db8}
+.network-header .top-actions #account-link[aria-current=page]{background:#241939ee;border-color:#8668b8}
+@media(max-width:520px){
+ body:not([data-screen=home]) .network-header .top{padding-top:.58rem;row-gap:.12rem}
+ .network-header .ref-tabs a{padding-inline:.48rem}
+ body:not([data-screen=home]) .network-header .top:has(#install:not([hidden])){grid-template-columns:minmax(0,1fr) auto}
+ body:not([data-screen=home]) .network-header .top:has(#install:not([hidden])) .brand{grid-column:1;justify-self:start}
+ body:not([data-screen=home]) .network-header .top:has(#install:not([hidden])) .top-actions{grid-column:2}
+}
+@media(max-width:460px) and (min-width:351px){
+ .starter .card{padding-inline:.40rem;gap:.28rem}
+ .starter .card .sig{width:24px;height:24px}
+ .starter .card small{letter-spacing:-.047em}
+}

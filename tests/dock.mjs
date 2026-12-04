@@ -1,0 +1,61 @@
+import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
+import { dockRoute } from '../worker/dock.mjs';
+
+const db=new DatabaseSync(':memory:');
+db.exec(`
+ create table accounts(owner text primary key);
+ create table account_dock(owner text primary key not null references accounts(owner) on delete cascade,pins text not null default '[]',revision integer not null default 0);
+ create table webnames(slug text primary key,published text,edition text not null);
+ create table moderation_hidden(slug text primary key,hidden_at integer not null);
+ insert into accounts values('pilot'),('reader');
+ insert into webnames values('lunar','{"name":"Lunar Dispatch","theme":"violet"}','FD'),('unpublished',null,'AG'),('after-hours','{"name":"After Hours","theme":"teal"}','CEO');
+`);
+const q=(sql,...args)=>{const stmt=db.prepare(sql);return {
+ first:async()=>stmt.get(...args)||null,all:async()=>({results:stmt.all(...args)}),run:async()=>({meta:stmt.run(...args)})
+}};
+const origin='https://cybernet.test';
+const dock=async ({owner='pilot',method='GET',query='',data}={})=>{
+ const req=new Request(origin+'/api/network/dock'+query,{method,headers:{'Content-Type':'application/json'},body:method==='PUT'?JSON.stringify(data):undefined});
+ const response=await dockRoute({req,method,q,json:req=>req.json(),session:owner?{owner}:null});
+ assert.equal(response.headers.get('Cache-Control'),'private, no-store');
+ return response.json();
+};
+const put=(pins,revision,owner)=>dock({owner,method:'PUT',data:{pins,revision}});
+const ids=sites=>sites.map(s=>s.id);
+await assert.rejects(dock({owner:null}),{status:401});
+assert.deepEqual(await dock(),{sites:[],revision:0});
+assert.deepEqual(ids((await dock({query:'?q=Dispatch'})).sites),['lunar']);
+assert.deepEqual(ids((await dock({query:'?q=09X.LUNAR.FD'})).sites),['lunar']);
+assert.deepEqual(ids((await dock({query:'?q=09X.LUNAR.AG'})).sites),[]);
+assert.deepEqual(ids((await dock({query:'?q=%25'})).sites),[]);
+assert.deepEqual(ids((await dock({query:'?q=www.radio.09x'})).sites),['cybernews']);
+assert.deepEqual(ids((await dock({query:'?q=09X.CYBERNEWS.CEO'})).sites),['cybernews']);
+assert.deepEqual(ids((await dock({query:'?q=09X.CYBERNEWS.AG'})).sites),[]);
+assert.deepEqual(ids((await dock({query:'?q=unpublished'})).sites),[]);
+assert.equal((await put(['lunar','cybernews','bank'],0)).revision,1);
+assert.deepEqual(ids((await dock()).sites),['lunar','cybernews','bank']);
+assert.deepEqual(await dock({owner:'reader'}),{sites:[],revision:0});
+await assert.rejects(put(['lunar','lunar'],1),{status:400});
+await assert.rejects(put(Array.from({length:13},(_,i)=>'site-'+i),1),{status:400});
+await assert.rejects(put(['unpublished'],1),{status:409});
+await assert.rejects(put(['missing'],1),{status:409});
+await assert.rejects(put(['After Hours'],1),{status:400});
+assert.equal((await put(['bank','cybernews','lunar'],1)).revision,2);
+assert.deepEqual(ids((await dock()).sites),['bank','cybernews','lunar']);
+await assert.rejects(put(['lunar'],1),{status:409});
+assert.equal((await put(['cybernews','lunar'],2)).revision,3);
+db.exec("update webnames set edition='AG' where slug='lunar'");
+assert.equal((await dock()).sites[1].edition,'AG');
+db.exec("insert into moderation_hidden values('lunar',123)");
+assert.deepEqual(ids((await dock()).sites),['cybernews']);
+assert.deepEqual(ids((await dock({query:'?q=lunar'})).sites),[]);
+await assert.rejects(put(['lunar'],3),{status:409});
+assert.equal((await put([],3)).revision,4);
+assert.deepEqual(ids((await dock()).sites),[]);
+assert.deepEqual(ids((await put(['after-hours'],0,'reader')).sites),['after-hours']);
+assert.deepEqual(ids((await dock()).sites),[]);
+const races=await Promise.allSettled([put(['cybernews'],1,'reader'),put(['bank'],1,'reader'),put(['archive'],1,'reader')]);
+assert.equal(races.filter(r=>r.status==='fulfilled').length,1);
+assert.ok(races.filter(r=>r.status==='rejected').every(r=>r.reason.status===409));
+console.log('Dock: private ownership, picker/address lookup, order, limits, concurrent edits and hidden sites pass.');

@@ -1,0 +1,49 @@
+.signal-trigger{position:relative;gap:.42rem;align-items:center;justify-content:center;min-height:39px}
+.signal-trigger svg{width:1.16rem;height:1.16rem;fill:none;stroke:#cba6ff;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65}
+.signal-badge:not([hidden]){position:absolute;width:.53rem;height:.53rem;border-radius:50%;background:#cf9bff;right:.28rem;top:.27rem;box-shadow:0 0 .6rem #b880ff75}
+dialog.signal-drawer{position:fixed;inset:0 0 0 auto;margin:0;width:min(100%,415px);height:100%;height:100dvh;max-width:none;max-height:none;overflow:hidden;border:0;border-left:1px solid #483854;border-radius:0;background:#100c17;color:#f6f0ff;padding:0}
+dialog.signal-drawer::backdrop{background:#0301069c}
+.signal-inner{overflow:auto;height:100%;padding:calc(1rem + env(safe-area-inset-top,0px)) max(1.05rem,env(safe-area-inset-right,0px)) calc(1rem + env(safe-area-inset-bottom,0px)) max(1.05rem,env(safe-area-inset-left,0px));overscroll-behavior:contain}
+.signal-head,.signal-tools,.signal-source{display:flex;align-items:center;justify-content:space-between;gap:.7rem}
+.signal-head{border-bottom:1px solid #3c2d49;padding:0 0 .8rem}
+.signal-head h2{font-size:clamp(1.6rem,5vw,2rem);margin:.06rem 0 0;letter-spacing:-.035em}
+.signal-kicker{color:#bba8cd;font-size:.75rem;font-weight:650;letter-spacing:.13em;margin:0}
+.signal-close{font-size:1.35rem;width:44px;height:44px;justify-content:center;padding:0}
+.signal-tools{min-height:62px;padding:.6rem 0;border-bottom:1px solid #3c2d49}
+.signal-tools[hidden],.signal-more[hidden]{display:none}
+.signal-filters{display:inline-flex;align-items:center;gap:.26rem;background:#191122;border:1px solid #483854;border-radius:8px;padding:.23rem}
+.signal-filters button,.signal-mark-all{border:0;border-radius:5px;background:transparent;color:#ddd0eb;min-height:38px;padding:.36rem .58rem;font-size:.91rem}
+.signal-filters button[aria-pressed=true]{background:#c39aef;color:#180b23;font-weight:700}
+.signal-mark-all{color:#d4adff;padding-inline:.12rem;text-decoration:underline;text-underline-offset:3px}
+.signal-mark-all:disabled{opacity:.42;cursor:default}
+.signal-list{list-style:none;margin:0;padding:0}
+.signal-status{color:#beaecb;font-size:.94rem}
+.signal-status:empty{display:none}
+.signal-status a{color:#dabbff;text-decoration:underline;text-underline-offset:3px}
+.signal-entry{border-bottom:1px solid #30243b}
+.signal-record,.signal-record:hover{display:block;position:relative;padding:.76rem .25rem .76rem 1rem;color:inherit;text-decoration:none;overflow-wrap:anywhere}
+.signal-record:hover,.signal-record:focus-visible{background:#20172a}
+.signal-unread .signal-record::before{content:"";position:absolute;left:.13rem;top:1.23rem;width:.48rem;height:.48rem;border-radius:50%;background:#c99cff}
+.signal-source{font-size:.9rem;line-height:1.25}
+.signal-source time{color:#bba9c9;font-size:.75rem;text-align:right;white-space:nowrap}
+.signal-event,.signal-type{display:block}
+.signal-event{margin-top:.22rem;color:#f4eaff}
+.signal-type{font-size:.8rem;color:#bfa9d2;margin-top:.12rem}
+.signal-news .signal-source strong{color:#a5f6d2}
+.signal-more{margin-top:1rem}
+.signal-portal-follow{display:flex;flex-wrap:wrap;align-items:center;gap:.52rem}
+.signal-portal-follow:empty{display:none}
+.signal-portal-follow .subtle{min-height:42px}
+.signal-portal-follow [aria-pressed=true]{border-color:#8e72ba;color:#e3caff}
+.signal-portal-status{max-width:18rem;color:#c1b2cb;font-size:.82rem}
+.signal-portal-status:empty{display:none}
+.signal-entry .sr-only{position:absolute;overflow:hidden;width:1px;height:1px;padding:0;margin:-1px;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:720px){
+ .signal-trigger{width:40px;min-width:40px;padding:0}
+ .signal-trigger .signals-label{display:none}
+}
+@media(max-width:520px){
+ dialog.signal-drawer{border-left:0;width:100%}
+ .network-header .top-actions:has(.signal-trigger){gap:.25rem}
+ .network-header .top-actions:has(.signal-trigger) #install,.network-header .top-actions:has(.signal-trigger) #account-link{padding-inline:clamp(.36rem,1.4vw,.58rem)}
+}
